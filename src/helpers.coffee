@@ -13,14 +13,14 @@ XRL =
 
   # hoists if url is a string
   # otherwise returns the URL object
-  make: ( value ) -> 
+  make: ( value ) ->
     new URL value, window.location
 
   target: ( value ) ->
     url = XRL.make value
     url.pathname + url.search
 
-export { 
+export {
   compact
   error
   XRL

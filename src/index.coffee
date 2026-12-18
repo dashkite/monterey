@@ -3,7 +3,7 @@ import * as Obj  from "@dashkite/joy/object"
 import Generic from "@dashkite/generic"
 import { Router } from "@dashkite/url-router"
 import { encode } from "@dashkite/url-codex"
-import { 
+import {
   compact
   error
   XRL
@@ -20,7 +20,7 @@ class Registry
   prepend: ( template, data ) ->
     @router.prepend { template, data }
 
-  add: ( template, data ) -> 
+  add: ( template, data ) ->
     @prepend template, data
 
   query: do ->
@@ -47,7 +47,7 @@ class Registry
 
   link: ({ query..., bindings }) ->
     if ( page = @query query )?
-      origin = window.location.href    
+      origin = window.location.href
       path = encode page.template, compact bindings
       new URL path, origin
     else
@@ -59,5 +59,5 @@ class Registry
     navigation.navigate @link target
 
 
-  
+
 export default Registry
